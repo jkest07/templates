@@ -1,18 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Formulario de Pago</title>
+<meta charset="UTF-8">
+<title>Nuevo Pago</title>
+<style>
+body{font-family:Arial;margin:40px}
+input,select{border:1px solid #000;padding:6px;width:300px}
+button{border:1px solid #000;padding:6px;margin-top:10px}
+</style>
 </head>
 <body>
-    <h1>{{ titulo }}</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+<h1>Registrar Pago</h1>
 
-        <button type="submit">Guardar</button>
-    </form>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
 
-    <a href="{% url 'pago_list' %}">Volver</a>
+<a href="{% url 'pago-listar' %}">Volver</a>
+
 </body>
 </html>

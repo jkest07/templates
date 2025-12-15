@@ -1,32 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
     <title>Crear Reseña</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            width: 300px;
+            padding: 6px;
+            border: 1px solid #000;
+        }
+        textarea {
+            height: 80px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 6px 12px;
+            border: 1px solid #000;
+            background: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #000;
+            color: #fff;
+        }
+    </style>
 </head>
 <body>
 
-<h1>Nueva Reseña</h1>
+<h1>Crear Reseña</h1>
 
-<form method="POST">
+<form method="post">
     {% csrf_token %}
-
-    <label>Producto (ID):</label>
-    <input type="number" name="producto" required><br><br>
-
-    <label>Usuario (ID):</label>
-    <input type="number" name="usuario" required><br><br>
-
-    <label>Calificación (1-5):</label>
-    <input type="number" name="calificacion" min="1" max="5" required><br><br>
-
-    <label>Comentario:</label>
-    <textarea name="comentario"></textarea><br><br>
-
+    {{ form.as_p }}
     <button type="submit">Guardar</button>
 </form>
 
-<br>
-<a href="{% url 'reseña-listar' %}">Volver al listado</a>
+<a href="{% url 'resena-listar' %}">← Volver</a>
 
 </body>
 </html>

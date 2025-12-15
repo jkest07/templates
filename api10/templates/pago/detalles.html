@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Detalle del pago</title>
+<meta charset="UTF-8">
+<title>Detalle Pago</title>
+<style>
+body{font-family:Arial;margin:40px}
+p{border-bottom:1px solid #000;padding:5px}
+a{border:1px solid #000;padding:4px 8px;text-decoration:none}
+</style>
 </head>
 <body>
-    <h1>Detalle del Pago</h1>
 
-    <p><strong>Usuario:</strong> {{ pago.usuario.nombre }}</p>
-    <p><strong>Reseña:</strong> {{ pago.reseña.id }}</p>
-    <p><strong>Método:</strong> {{ pago.metodo_pago }}</p>
-    <p><strong>Estado:</strong> {{ pago.estado_pago }}</p>
+<h1>Detalle del Pago</h1>
 
-    <a href="{% url 'pago_update' pago.id %}">Editar</a>
-    <a href="{% url 'pago_list' %}">Volver</a>
+<p><strong>ID:</strong> {{ pago.id }}</p>
+<p><strong>Pedido:</strong> {{ pago.pedido.id }}</p>
+<p><strong>Método:</strong> {{ pago.metodo }}</p>
+<p><strong>Monto:</strong> ${{ pago.monto }}</p>
+<p><strong>Fecha:</strong> {{ pago.fecha }}</p>
+
+<a href="{% url 'pago-listar' %}">Volver</a>
+
 </body>
 </html>

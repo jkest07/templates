@@ -3,7 +3,7 @@ from rest_framework import generics
 from api6.models import DetallePedido
 from api5.models import pedido
 from api3.models import producto
-from api6.serialeizers import DetallePedidoSerializer
+from api6.serializers import DetallePedidoSerializer
 
 
 # =========================

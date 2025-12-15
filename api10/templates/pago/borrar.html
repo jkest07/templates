@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Eliminar Pago</title>
+<meta charset="UTF-8">
+<title>Borrar Pago</title>
+<style>
+body{font-family:Arial;margin:40px}
+button{border:1px solid #000;padding:6px}
+</style>
 </head>
 <body>
-    <h1>¿Deseas eliminar este pago?</h1>
 
-    <p>
-        Usuario: {{ pago.usuario.nombre }} <br>
-        Reseña ID: {{ pago.reseña.id }} <br>
-        Método: {{ pago.metodo_pago }} <br>
-        Estado: {{ pago.estado_pago }}
-    </p>
+<h1>¿Eliminar pago?</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Eliminar</button>
-    </form>
+<p>Pago #{{ pago.id }} - ${{ pago.monto }}</p>
 
-    <a href="{% url 'pago_list' %}">Cancelar</a>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, borrar</button>
+</form>
+
+<a href="{% url 'pago-listar' %}">Cancelar</a>
+
 </body>
 </html>

@@ -1,33 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Agregar Dirección</title>
+    <meta charset="UTF-8">
+    <title>Nueva Dirección</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 320px;
+            padding: 6px;
+            border: 1px solid #000;
+        }
+        button {
+            margin-top: 15px;
+            padding: 6px 12px;
+            border: 1px solid #000;
+            background: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #000;
+            color: #fff;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #000;
+        }
+    </style>
 </head>
 <body>
-    <h1>Agregar Dirección de Envío</h1>
 
-    <form method="POST">
-        {% csrf_token %}
+<h1>Registrar Dirección</h1>
 
-        <label>Usuario ID:</label>
-        <input type="number" name="usuario" required><br><br>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
 
-        <label>Dirección:</label>
-        <input type="text" name="direccion" required><br><br>
-
-        <label>Ciudad:</label>
-        <input type="text" name="ciudad" required><br><br>
-
-        <label>Código Postal:</label>
-        <input type="text" name="codigo_postal" required><br><br>
-
-        <label>
-            <input type="checkbox" name="principal">
-            Dirección principal
-        </label><br><br>
-
-        <button type="submit">Guardar</button>
-    </form>
+<a href="{% url 'direccion-listar' %}">← Volver</a>
 
 </body>
 </html>

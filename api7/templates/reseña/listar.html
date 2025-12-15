@@ -1,37 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Listado de Reseñas</title>
+    <meta charset="UTF-8">
+    <title>Reseñas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
+        }
+        h1 {
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+        a, button {
+            color: #000;
+            border: 1px solid #000;
+            background: #fff;
+            padding: 6px 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background: #000;
+            color: #fff;
+        }
+    </style>
 </head>
 <body>
 
-<h1>Reseñas Registradas</h1>
+<h1>Reseñas</h1>
 
-<table border="1">
+<a href="{% url 'resena-crear' %}">Crear reseña</a>
+
+<table>
     <tr>
         <th>ID</th>
-        <th>Producto</th>
         <th>Usuario</th>
+        <th>Producto</th>
         <th>Calificación</th>
         <th>Comentario</th>
-        <th>Fecha</th>
     </tr>
-
-    {% for r in reseñas %}
+    {% for resena in resenas %}
     <tr>
-        <td>{{ r.id }}</td>
-        <td>{{ r.producto.nombre }}</td>
-        <td>{{ r.usuario.nombre }}</td>
-        <td>{{ r.calificacion }}</td>
-        <td>{{ r.comentario }}</td>
-        <td>{{ r.fecha_creacion }}</td>
+        <td>{{ resena.id }}</td>
+        <td>{{ resena.usuario.nombre }}</td>
+        <td>{{ resena.producto.nombre }}</td>
+        <td>{{ resena.calificacion }}/5</td>
+        <td>{{ resena.comentario }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No hay reseñas registradas</td>
     </tr>
     {% endfor %}
-
 </table>
-
-<br>
-<a href="{% url 'reseña-crear' %}">Crear nueva reseña</a>
 
 </body>
 </html>

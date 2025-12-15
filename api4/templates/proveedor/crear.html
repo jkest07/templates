@@ -5,33 +5,30 @@
     <title>Crear Proveedor</title>
     <style>
         body {
-            background: #edf6f9;
-            font-family: Arial;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
         }
-        form {
-            width: 40%;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
+        label {
+            display: block;
+            margin-top: 10px;
         }
-        input, textarea {
-            width: 100%;
-            margin-bottom: 12px;
-            padding: 8px;
-            border: 1px solid #a8dadc;
-            border-radius: 5px;
+        input {
+            width: 300px;
+            padding: 6px;
+            border: 1px solid #000;
         }
         button {
-            background: #1d3557;
-            color: white;
-            padding: 10px;
-            border-radius: 6px;
-            border: none;
+            margin-top: 15px;
+            padding: 6px 12px;
+            border: 1px solid #000;
+            background: #fff;
+            cursor: pointer;
         }
-        h1 {
-            text-align: center;
-            color: #1d3557;
+        button:hover {
+            background: #000;
+            color: #fff;
         }
     </style>
 </head>
@@ -39,16 +36,13 @@
 
 <h1>Crear Proveedor</h1>
 
-<form method="POST">
+<form method="post">
     {% csrf_token %}
-
-    <input type="text" name="nombre" placeholder="Nombre" required>
-    <input type="text" name="telefono" placeholder="Teléfono">
-    <input type="email" name="email" placeholder="Correo" required>
-    <textarea name="direccion" placeholder="Dirección"></textarea>
-
+    {{ form.as_p }}
     <button type="submit">Guardar</button>
 </form>
+
+<a href="{% url 'proveedor-listar' %}">← Volver</a>
 
 </body>
 </html>

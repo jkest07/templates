@@ -5,71 +5,63 @@
     <title>Pedidos</title>
     <style>
         body {
-            background: #e9f2ff;
             font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
         }
         h1 {
-            text-align: center;
-            color: #1d3557;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
         }
         table {
-            width: 85%;
-            margin: auto;
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 20px;
+            width: 100%;
             border-collapse: collapse;
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            margin-top: 20px;
         }
-        th {
-            background: #457b9d;
-            color: white;
-            padding: 12px;
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
         }
-        td {
-            padding: 10px;
-            border-bottom: 1px solid #cbd5e1;
-        }
-        .btn {
-            background: #1d3557;
-            padding: 10px 14px;
-            color: white;
+        a, button {
+            color: #000;
+            border: 1px solid #000;
+            background: #fff;
+            padding: 6px 10px;
             text-decoration: none;
-            border-radius: 6px;
+            cursor: pointer;
         }
-        .btn-container {
-            text-align: center;
-            margin-bottom: 20px;
+        a:hover, button:hover {
+            background: #000;
+            color: #fff;
         }
     </style>
 </head>
-
 <body>
 
-<h1>Lista de Pedidos</h1>
+<h1>Pedidos</h1>
 
-<div class="btn-container">
-    <a class="btn" href="{% url 'pedido-crear' %}">Crear nuevo pedido</a>
-</div>
+<a href="{% url 'pedido-crear' %}">Crear pedido</a>
 
 <table>
     <tr>
         <th>ID</th>
         <th>Usuario</th>
+        <th>Proveedor</th>
         <th>Fecha</th>
-        <th>Estado</th>
         <th>Total</th>
-        <th>Dirección</th>
     </tr>
-
-    {% for p in pedidos %}
+    {% for pedido in pedidos %}
     <tr>
-        <td>{{ p.id }}</td>
-        <td>{{ p.usuario.nombre }}</td>
-        <td>{{ p.fecha_pedido }}</td>
-        <td>{{ p.estado }}</td>
-        <td>${{ p.total }}</td>
-        <td>{{ p.direccion_envio }}</td>
+        <td>{{ pedido.id }}</td>
+        <td>{{ pedido.usuario.nombre }}</td>
+        <td>{{ pedido.proveedor.nombre }}</td>
+        <td>{{ pedido.fecha }}</td>
+        <td>${{ pedido.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No hay pedidos registrados</td>
     </tr>
     {% endfor %}
 </table>

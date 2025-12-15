@@ -1,26 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Lista de pagos</title>
+<meta charset="UTF-8">
+<title>Pagos</title>
+<style>
+body{font-family:Arial;margin:40px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #000;padding:8px}
+a,button{border:1px solid #000;padding:4px 8px;text-decoration:none;color:#000}
+a:hover,button:hover{background:#000;color:#fff}
+</style>
 </head>
 <body>
-    <h1>Pagos registrados</h1>
 
-    <a href="{% url 'pago_create' %}">Crear Pago</a>
+<h1>Pagos</h1>
 
-    <ul>
-        {% for p in pagos %}
-            <li>
-                Usuario: {{ p.usuario.nombre }} |
-                Reseña ID: {{ p.reseña.id }} |
-                Método: {{ p.metodo_pago }} |
-                Estado: {{ p.estado_pago }}
+<a href="{% url 'pago-crear' %}">Nuevo pago</a>
 
-                <a href="{% url 'pago_detail' p.id %}">Ver</a>
-                <a href="{% url 'pago_update' p.id %}">Editar</a>
-                <a href="{% url 'pago_delete' p.id %}">Eliminar</a>
-            </li>
-        {% endfor %}
-    </ul>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Pedido</th>
+    <th>Método</th>
+    <th>Monto</th>
+    <th>Acciones</th>
+</tr>
+{% for pago in pagos %}
+<tr>
+    <td>{{ pago.id }}</td>
+    <td>{{ pago.pedido.id }}</td>
+    <td>{{ pago.metodo }}</td>
+    <td>${{ pago.monto }}</td>
+    <td>
+        <a href="{% url 'pago-detalle' pago.id %}">Ver</a>
+        <a href="{% url 'pago-borrar' pago.id %}">Borrar</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">Sin pagos</td></tr>
+{% endfor %}
+</table>
+
 </body>
 </html>

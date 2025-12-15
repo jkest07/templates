@@ -2,81 +2,70 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Detalles del Pedido</title>
-
+    <title>Detalle de Pedidos</title>
     <style>
         body {
-            font-family: Arial;
-            background: #e8f2ff;
-            margin: 0;
-            padding: 20px;
-            color: #00334d;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            margin: 40px;
         }
         h1 {
-            text-align: center;
-            color: #002233;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            background: #ffffff;
-            border-radius: 10px;
-            overflow: hidden;
+            margin-top: 20px;
         }
         th, td {
-            padding: 12px;
-            border-bottom: 1px solid #c5dcf2;
-            text-align: center;
+            border: 1px solid #000;
+            padding: 8px;
         }
-        th {
-            background: #b6d8f5;
-        }
-        tr:hover {
-            background: #dfefff;
-        }
-        a {
-            background: #5fa8d3;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 8px;
+        a, button {
+            color: #000;
+            border: 1px solid #000;
+            background: #fff;
+            padding: 6px 10px;
             text-decoration: none;
-            margin-bottom: 20px;
-            display: inline-block;
+            cursor: pointer;
         }
-        a:hover {
-            background: #4b90b8;
+        a:hover, button:hover {
+            background: #000;
+            color: #fff;
         }
     </style>
 </head>
-
 <body>
 
-<h1>Detalles del Pedido</h1>
+<h1>Detalle de Pedidos</h1>
 
-<a href="/api6/detalles/crear/">Crear Detalle</a>
+<a href="{% url 'detalle-crear' %}">Agregar detalle</a>
 
 <table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Pedido</th>
-            <th>Producto</th>
-            <th>Cantidad</th>
-            <th>Subtotal</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for d in detalles %}
-        <tr>
-            <td>{{ d.id }}</td>
-            <td>{{ d.pedido.id }}</td>
-            <td>{{ d.producto.nombre }}</td>
-            <td>{{ d.cantidad }}</td>
-            <td>{{ d.subtotal }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
+    <tr>
+        <th>ID</th>
+        <th>Pedido</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for detalle in detalles %}
+    <tr>
+        <td>{{ detalle.id }}</td>
+        <td>{{ detalle.pedido.id }}</td>
+        <td>{{ detalle.producto.nombre }}</td>
+        <td>{{ detalle.cantidad }}</td>
+        <td>${{ detalle.precio }}</td>
+        <td>${{ detalle.subtotal }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No hay detalles registrados</td>
+    </tr>
+    {% endfor %}
 </table>
 
 </body>
